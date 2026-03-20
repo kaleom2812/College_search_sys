@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>College Finder</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #4A90E2;
+      --gradient: linear-gradient(135deg, #4A90E2, #7B61FF);
+    }
+
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background-color: #f6f8fb;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--gradient);
+      color: white;
+      padding: 70px 20px 120px;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-weight: 700;
+    }
+
+    /* Search Card */
+    .search-card {
+      margin-top: -80px;
+      border-radius: 14px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .search-btn {
+      background: var(--gradient);
+      border: none;
+      font-weight: 600;
+    }
+
+    .search-btn:hover {
+      opacity: 0.95;
+    }
+
+    /* College Cards */
+    .college-card {
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      transition: transform 0.2s;
+    }
+
+    .college-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .badge-soft {
+      background-color: #eef4ff;
+      color: #4A90E2;
+      font-weight: 500;
+    }
+
+    /* Sticky Compare Bar */
+    .compare-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gradient);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="hero text-center">
+    <div class="container">
+      <i class="bi bi-mortarboard-fill fs-1 mb-3"></i>
+      <h1>Find Your Perfect College Match</h1>
+      <p class="opacity-75">Search colleges by course, location, and institution type</p>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <div class="container">
+    <div class="card search-card p-4">
+      <div class="row g-3">
+
+        <div class="col-md-4">
+          <input id="college_name" class="form-control" placeholder="College Name">
+        </div>
+
+        <div class="col-md-4">
+          <select id="institution_type" class="form-select">
+            <option value="">Institution Type</option>
+            <option value="PRIVATE-SELF FINANCING">Private Self Financing</option>
+            <option value="GOVERNMENT">Government</option>
+            <option value="GOVT AIDED">Government Aided</option>
+            <option value="DEEMED PVT">Deemed Private</option>
+            <option value="DEEMED GOVT">Deemed Government</option>
+            <option value="STATE GOVT UNIVERSITY">State Govt University</option>
+            <option value="STATE PRIVATE UNIVERSITY">State Private University</option>
+            <option value="CENTRAL UNIVERSITY">Central University</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+         <select id="course_level" class="form-select">
+  <option value="">Course Level</option>
+
+  <option value="UNDER GRADUATE">UG (Under Graduate)</option>
+  <option value="POST GRADUATE">PG (Post Graduate)</option>
+  <option value="DIPLOMA">Diploma</option>
+  <option value="POST GRADUATE DIPLOMA">PG Diploma</option>
+  <option value="INTEGRATED">Integrated</option>
+  <option value="FELLOWSHIP">Fellowship</option>
+  <option value="POST DIPLOMA">Post Diploma</option>
+  <option value="POST GRADUATE CERTIFICATE">PG Certificate</option>
+</select>
+
+        </div>
+
+        <div class="col-md-4">
+          <select id="programme" class="form-select">
+  <option value="">Programme</option>
+
+  <option value="ENGINEERING AND TECHNOLOGY">Engineering & Technology</option>
+  <option value="MANAGEMENT">Management</option>
+  <option value="COMPUTER APPLICATIONS">Computer Applications</option>
+  <option value="AI & DATA SCIENCE">AI & Data Science</option>
+  <option value="APPLIED ARTS AND CRAFTS">Applied Arts & Crafts</option>
+  <option value="DESIGN">Design</option>
+  <option value="HOTEL MANAGEMENT AND CATERING">Hotel Management & Catering</option>
+  <option value="PLANNING">Planning</option>
+</select>
+
+        </div>
+
+        <div class="col-md-4">
+          <input id="state" class="form-control" placeholder="State">
+        </div>
+
+        <div class="col-md-4">
+          <input id="district" class="form-control" placeholder="District">
+        </div>
+
+        <div class="col-md-8">
+          <input id="course_keyword" class="form-control" placeholder="Course keyword (MBA, Mechanical)">
+        </div>
+
+        <div class="col-md-4">
+          <button class="btn search-btn w-100 text-white" onclick="loadColleges()">
+            <i class="bi bi-search me-1"></i> Search Colleges
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div id="loadingIndicator" class="text-center my-5" style="display:none;">
+    <div class="spinner-border text-primary"></div>
+    <div class="mt-2">Loading colleges...</div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="container my-5">
+    <div id="collegeList" class="row g-4">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+
+  <!-- COMPARE BAR -->
+  <div id="compareBar" class="compare-bar">
+    <span id="compareCount">0 Colleges Selected</span>
+    <button class="btn btn-light btn-sm ms-3" onclick="compareColleges()">Compare</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
